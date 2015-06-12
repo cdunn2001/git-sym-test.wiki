@@ -6,7 +6,7 @@ See <https://github.com/cdunn2001/git-sym>.
 
 ## Basic usage
 This should explain the idea.
-```
+```shell
 # This example uses a fresh check-out.
 $ git clone https://github.com/cdunn2001/git-sym-test.git
 $ cd git-sym-test
