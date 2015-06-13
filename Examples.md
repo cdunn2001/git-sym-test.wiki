@@ -13,19 +13,19 @@ cd git-sym-test
 
 # We have prepared the 'links/' directory for this example.
 ls -l links
-## lrwxrwxrwx 1 cdunn Group   15 Jun 10 00:36 bar -> ../.git-sym/bar
 ## lrwxrwxrwx 1 cdunn Group   19 Jun 10 00:35 dirlink -> ../.git-sym/dirlink
 ## lrwxrwxrwx 1 cdunn Group   15 Jun  9 21:31 foo -> ../.git-sym/foo
+## lrwxrwxrwx 1 cdunn Group   15 Jun 10 00:36 foo.alias -> ../.git-sym/foo
 ## drwxr-xr-x 2 cdunn Group 4096 Jun 10 00:36 sub
 ## lrwxrwxrwx 1 cdunn Group    4 Jun  9 21:12 unrelated -> /tmp
 
 # The 'show' sub-command lists all symlinks in our repo.
 git-sym show
-## + links/bar     .git-sym/bar
 ## + links/dirlink .git-sym/dirlink
 ## + links/foo     .git-sym/foo
-## + links/sub/bar .git-sym/bar
+## + links/foo.alias     .git-sym/foo.alias
 ## + links/sub/foo .git-sym/foo
+## + links/sub/foo.alias .git-sym/foo.alias
 ## O links/unrelated       /tmp
 
 # The '+' means that it requires update.
@@ -35,11 +35,11 @@ git-sym show
 # The 'missing' sub-command reports only the symlinks
 # that we need to update.
 git-sym missing
-## links/bar
 ## links/dirlink
 ## links/foo
-## links/sub/bar
+## links/foo.alias
 ## links/sub/foo
+## links/sub/foo.alias
 
 # The 'update' sub-command runs `git-sym.makefile` on each
 # missing link and fills in the symlinks.
@@ -50,7 +50,7 @@ git-sym missing
 
 # The makefile has retrieved the actual files into our cache.
 ls .git/git-sym-local/cache/
-## bar  dirlink  foo
+## dirlink  foo
 
 # 'git-sym' has created a new symlink within our repo.
 ls -la .git-sym
@@ -58,17 +58,16 @@ ls -la .git-sym
 
 # 'update' has created several symlinks within `.git/git-sym-local/links`
 ls -l .git/git-sym-local/links/
-## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 bar -> .git/git-sym-local/cache/bar
 ## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> .git/git-sym-local/cache/dirlink
 ## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> .git/git-sym-local/cache/foo
 
 # 'show' now tells a different story.
 git-sym show
-## . links/bar     .git-sym/bar
 ## / links/dirlink .git-sym/dirlink
 ## . links/foo     .git-sym/foo
-## . links/sub/bar .git-sym/bar
+## . links/foo.alias     .git-sym/foo.alias
 ## . links/sub/foo .git-sym/foo
+## . links/sub/foo.alias .git-sym/foo.alias
 ## O links/unrelated       /tmp
 
 # The '.' means that a symlink now resolves to a file.
@@ -85,7 +84,7 @@ find links/dirlink/
 ## links/dirlink/subdir/a
 ## links/dirlink/subdir/b
 
-find .git/git-sym-local/cache/dirlink
+find .git/git-sym-local/cache/dirlink/
 ## .git/git-sym-local/cache/dirlink
 ## .git/git-sym-local/cache/dirlink/x
 ## .git/git-sym-local/cache/dirlink/subdir
@@ -137,11 +136,11 @@ git commit
 
 # 'show' now sees our new, resolved symlink.
  git-sym show
-## . links/bar     .git-sym/bar
 ## / links/dirlink .git-sym/dirlink
 ## . links/foo     .git-sym/foo
-## . links/sub/bar .git-sym/bar
+## . links/foo.alias     .git-sym/foo.alias
 ## . links/sub/foo .git-sym/foo
+## . links/sub/foo.alias .git-sym/foo.alias
 ## O links/unrelated       /tmp
 ## . output.file   .git-sym/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
 ```
