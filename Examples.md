@@ -30,6 +30,7 @@ git-sym show
 
 # The '+' means that it requires update.
 # The 'O' means that git-sym ignores this unrelated symlink.
+# Note: 'show' has the point-of-view of the current directory.
 
 # The 'missing' sub-command reports only the symlinks
 # that we need to update.
@@ -48,17 +49,19 @@ git-sym update
 git-sym missing
 
 # The makefile has retrieved the actual files into our cache.
-ls /home/cdunn/git-sym_cache/
+ls .git/git-sym-local/cache/
 ## bar  dirlink  foo
 
-# The default cache directory is `~/git-sym_cache`.
-
-# git-sym has created a new symlink within our repo.
+# 'git-sym' has created a new symlink within our repo.
 ls -la .git-sym
-## lrwxrwxrwx 1 cdunn Group 61 Jun 10 00:37 .git-sym -> /home/cdunn/git-sym-test/.git/git-sym
+## lrwxrwxrwx 1 cdunn Group 61 Jun 10 00:37 .git-sym -> .git/git-sym-local/links
 
-# git-sym also has created several symlinks within `.git/git-sym`.
-ls -l .git/git-sym/
+# The default cache directory is `.git/git-sym-local/cache`.
+# To share a cache with other repos and users:
+export GIT_SYM_CACHE_DIR=~/git-sym-cache
+
+# 'update' has created several symlinks within `.git/git-sym-local/links`
+ls -l .git/git-sym-local/links/
 ## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 bar -> /home/cdunn/git-sym_cache/bar
 ## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> /home/cdunn/git-sym_cache/dirlink
 ## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> /home/cdunn/git-sym_cache/foo
@@ -118,9 +121,9 @@ ls -l output.file
 ## lrwxrwxrwx 1 cdunn Group 66 Jun 10 00:53 output.file -> .git-sym/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
 
 ls -l .git-sym/output.file
-## lrwxrwxrwx 1 cdunn Group 66 Jun 10 00:53 .git-sym/output.file -> .git/git-sym/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
+## lrwxrwxrwx 1 cdunn Group 66 Jun 10 00:53 .git-sym/output.file -> .git/git-sym-local/links/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
 
-ls -l .git/git-sym/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
+ls -l .git/git-sym-local/links/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
 ## lrwxrwxrwx 1 cdunn Group 66 Jun 10 00:53 .git/git-sym/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file -> /home/cdunn/git-sym_cache/sha1.6c5d4031e03408e34ae476c5053ee497a91ac37b.output.file
 
 # 'ls -lL' follows symlinks.
