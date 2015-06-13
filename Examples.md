@@ -23,9 +23,9 @@ ls -l links
 git-sym show
 ## + links/dirlink .git-sym/dirlink
 ## + links/foo     .git-sym/foo
-## + links/foo.alias     .git-sym/foo.alias
+## + links/foo.alias     .git-sym/foo
 ## + links/sub/foo .git-sym/foo
-## + links/sub/foo.alias .git-sym/foo.alias
+## + links/sub/foo.alias .git-sym/foo
 ## O links/unrelated       /tmp
 
 # The '+' means that it requires update.
@@ -58,16 +58,16 @@ ls -la .git-sym
 
 # 'update' has created several symlinks within `.git/git-sym-local/links`
 ls -l .git/git-sym-local/links/
-## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> .git/git-sym-local/cache/dirlink
-## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> .git/git-sym-local/cache/foo
+## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> ../cache/dirlink
+## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> ../cache/foo
 
 # 'show' now tells a different story.
 git-sym show
 ## / links/dirlink .git-sym/dirlink
 ## . links/foo     .git-sym/foo
-## . links/foo.alias     .git-sym/foo.alias
+## . links/foo.alias     .git-sym/foo
 ## . links/sub/foo .git-sym/foo
-## . links/sub/foo.alias .git-sym/foo.alias
+## . links/sub/foo.alias .git-sym/foo
 ## O links/unrelated       /tmp
 
 # The '.' means that a symlink now resolves to a file.
