@@ -56,15 +56,11 @@ ls .git/git-sym-local/cache/
 ls -la .git-sym
 ## lrwxrwxrwx 1 cdunn Group 61 Jun 10 00:37 .git-sym -> .git/git-sym-local/links
 
-# The default cache directory is `.git/git-sym-local/cache`.
-# To share a cache with other repos and users:
-export GIT_SYM_CACHE_DIR=~/git-sym-cache
-
 # 'update' has created several symlinks within `.git/git-sym-local/links`
 ls -l .git/git-sym-local/links/
-## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 bar -> /home/cdunn/git-sym_cache/bar
-## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> /home/cdunn/git-sym_cache/dirlink
-## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> /home/cdunn/git-sym_cache/foo
+## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 bar -> .git/git-sym-local/cache/bar
+## lrwxrwxrwx 1 cdunn Group 43 Jun 10 00:38 dirlink -> .git/git-sym-local/cache/dirlink
+## lrwxrwxrwx 1 cdunn Group 39 Jun 10 00:38 foo -> .git/git-sym-local/cache/foo
 
 # 'show' now tells a different story.
 git-sym show
@@ -89,12 +85,12 @@ find links/dirlink/
 ## links/dirlink/subdir/a
 ## links/dirlink/subdir/b
 
-find /home/cdunn/git-sym_cache/dirlink
-## /home/cdunn/git-sym_cache/dirlink
-## /home/cdunn/git-sym_cache/dirlink/x
-## /home/cdunn/git-sym_cache/dirlink/subdir
-## /home/cdunn/git-sym_cache/dirlink/subdir/a
-## /home/cdunn/git-sym_cache/dirlink/subdir/b
+find .git/git-sym-local/cache/dirlink
+## .git/git-sym-local/cache/dirlink
+## .git/git-sym-local/cache/dirlink/x
+## .git/git-sym-local/cache/dirlink/subdir
+## .git/git-sym-local/cache/dirlink/subdir/a
+## .git/git-sym-local/cache/dirlink/subdir/b
 ```
 
 ## Adding a big file
